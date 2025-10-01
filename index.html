@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+      background: #f0f2f5;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🔎 Palindrome Checker</h2>
+    <input type="text" id="wordInput" placeholder="Enter a word...">
+    <br>
+    <button onclick="checkPalindrome()">Check</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    // Palindrome function
+    function isPalindrome(str) {
+      let reversed = str.split("").reverse().join("");
+      return str === reversed;
+    }
+
+    // Button par call hone wala function
+    function checkPalindrome() {
+      const word = document.getElementById("wordInput").value.trim().toLowerCase();
+      if(word === "") {
+        document.getElementById("result").innerText = "⚠️ Please enter a word!";
+        return;
+      }
+      
+      if(isPalindrome(word)) {
+        document.getElementById("result").innerText = `✅ "${word}" is a Palindrome!`;
+        document.getElementById("result").style.color = "green";
+      } else {
+        document.getElementById("result").innerText = `❌ "${word}" is NOT a Palindrome.`;
+        document.getElementById("result").style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
